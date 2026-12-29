@@ -8,7 +8,7 @@ uCity is a free game: anyone can try this companion.
 
 1. Get the game, free, from [its author's page](https://github.com/AntonioND/ucity/releases/tag/v1.3). The version is 1.3, `ucity.gbc` or `ucity_compat.gbc`.
 2. Download [`ucity.companion`](https://github.com/Game-Companion/ucity/releases/latest/download/ucity.companion) and put it in the folder of the game.
-3. Start the game in an emulator that shows companions of Game Boy Color games. [OmniRetro](https://neolao.github.io/OmniRetro/) does from the version after 0.29.0.
+3. Start the game in an emulator that shows companions of Game Boy Color games. [OmniRetro](https://omniretro.github.io/) does from the version after 0.29.0.
 
 Where there is little room, the map takes it all: touch it to go to the next view.
 
