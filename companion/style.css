@@ -1,0 +1,82 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+
+/* Wide and low, under the picture: the map on the left, the rest on the right. */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background: #22384a;
+  color: #fff;
+  font: 14px/1.25 sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+#map { --side: min(100vh - 20px, 100vw - 200px); width: var(--side); height: var(--side); display: block; border-radius: 4px; }
+#next { position: relative; flex: none; border: 0; border-radius: 4px; background: none; color: inherit; text-align: left; }
+#side { display: grid; gap: 8px; min-width: 0; margin-left: 12px; }
+h1 { font-size: 18px; line-height: 1.1; }
+dl { display: grid; gap: 4px; }
+dl div { display: flex; justify-content: space-between; }
+dt { color: #b4cddd; }
+dd { margin-left: 10px; font-weight: 700; white-space: nowrap; }
+.debt { color: #ffb0a3; }
+#views { display: flex; }
+#views button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 1px solid #7f9db0;
+  border-left-width: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+#views button:first-child { border-left-width: 1px; border-radius: 6px 0 0 6px; }
+#views button:last-child { border-radius: 0 6px 6px 0; }
+#views button[aria-pressed="true"] { background: #e9e4cf; color: #22384a; font-weight: 700; }
+ul { display: flex; flex-wrap: wrap; list-style: none; font-size: 12px; }
+li { display: flex; align-items: center; margin: 0 10px 3px 0; white-space: nowrap; }
+i { margin-right: 5px; width: 11px; height: 11px; border: 1px solid #e9e4cf; border-radius: 2px; }
+p { max-width: 18em; font-size: 18px; line-height: 1.4; text-align: center; }
+
+/* The name of the view, long enough to be read: it would hide a corner of the city. */
+@keyframes told { from, 80% { opacity: 1; } to { opacity: 0; } }
+#now { display: none; position: absolute; left: 0; bottom: 0; opacity: 0; padding: 2px 6px; background: #22384a; font-size: 12px; }
+
+/* Low: the map takes the whole height, and touching it changes the view. */
+@media (max-height: 229px) and (min-aspect-ratio: 3/2) {
+  body { padding: 4px; }
+  #map { --side: calc(100vh - 8px); }
+  #views, #legend { display: none; }
+  #now { display: block; }
+}
+@media (max-height: 229px) and (min-aspect-ratio: 3/2) and (max-width: 359px) {
+  dl div { display: block; }
+  dd { margin: 0; }
+}
+
+/* Square, or narrow and tall, beside the picture: everything in one column. */
+@media (max-aspect-ratio: 3/2) {
+  body { flex-direction: column; }
+  #map { --side: min(100vw - 20px, 100vh - 202px); }
+  #side { width: 100%; max-width: 420px; margin: 8px 0 0; }
+  dd { margin-left: 0; }
+  dl { grid-template-columns: auto auto auto; justify-content: space-between; }
+  dl div { display: block; }
+  dt { font-size: 12px; }
+}
+
+/* The same with little room: the numbers on one line above the map. */
+@media (max-aspect-ratio: 3/2) and (max-height: 339px) {
+  body { flex-direction: column-reverse; padding: 4px; }
+  #side { margin: 0 0 4px; }
+  #map { --side: min(100vw - 8px, 100vh - 28px); }
+  dd { font-size: 12px; }
+  h1, dt, #views, #legend { display: none; }
+  #now { display: block; }
+}
+
+p, .waiting #next, .waiting #side { display: none; }
+.waiting p { display: block; }
+.asleep { opacity: 0.6; }

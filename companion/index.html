@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>uCity</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js"></script>
+</head>
+<body class="waiting">
+  <button type="button" id="next" aria-label="Map of the whole city. Touch it for the next view"><canvas id="map"></canvas><span id="now">City</span></button>
+  <div id="side">
+    <h1 id="size">–</h1>
+    <dl>
+      <div><dt>People</dt><dd id="people">–</dd></div>
+      <div><dt>Funds</dt><dd id="funds">–</dd></div>
+      <div><dt>Date</dt><dd id="date">–</dd></div>
+    </dl>
+    <div id="views" role="group" aria-label="What the map shows">
+      <button type="button" data-view="city" aria-pressed="true">City</button>
+      <button type="button" data-view="traffic" aria-pressed="false">Traffic</button>
+      <button type="button" data-view="problems" aria-pressed="false">Problems</button>
+    </div>
+    <ul id="legend"></ul>
+  </div>
+  <p>The map shows once you are in a city.</p>
+  <script src="city.js"></script>
+  <script src="map.js"></script>
+  <script src="companion.js"></script>
+</body>
+</html>

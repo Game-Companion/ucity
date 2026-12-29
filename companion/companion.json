@@ -1,0 +1,11 @@
+{
+  "api": 1,
+  "name": "uCity",
+  "author": "neolao",
+  "license": "MIT",
+  "credits": "uCity is a free game by Antonio Niño Díaz, https://github.com/AntonioND/ucity (GPL 3.0 or later). The addresses come from its source.",
+  "games": [
+    { "console": "gameboycolor", "crc": "E044D080", "title": "uCity 1.3" },
+    { "console": "gameboycolor", "crc": "572ED913", "title": "uCity 1.3 (compatible file)" }
+  ]
+}
