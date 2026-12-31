@@ -1,6 +1,8 @@
 {
   "api": 1,
   "name": "uCity",
+  "version": "1.0.1",
+  "updates": "https://github.com/Game-Companion/ucity",
   "author": "neolao",
   "license": "MIT",
   "credits": "uCity is a free game by Antonio Niño Díaz, https://github.com/AntonioND/ucity (GPL 3.0 or later). The addresses come from its source.",
